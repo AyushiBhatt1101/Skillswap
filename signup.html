@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — SkillSwap</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="navbar">
+  <div class="logo">SkillSwap</div>
+</div>
+
+<div class="auth-wrap">
+  <div class="card">
+    <h2>Create account</h2>
+    <p class="sub">Join SkillSwap and start exchanging skills</p>
+
+    <!-- Error Message -->
+    <div id="errorNotification" class="notification error" style="display: none;">
+      <strong>Error:</strong> <span id="errorText"></span>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successNotification" class="notification success" style="display: none;">
+      <strong>Success!</strong> <span id="successText"></span>
+    </div>
+
+    <form action="signup.php" method="POST">
+      <div class="field">
+        <label class="field-label">Full Name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Email</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label class="field-label">Password</label>
+        <input type="password" name="password" placeholder="Choose a password (min. 6 characters)" required>
+      </div>
+      <button type="submit">Create Account →</button>
+    </form>
+
+    <div class="link-row">Already have an account? <a href="login.html">Login</a></div>
+  </div>
+</div>
+
+<script>
+// Get URL parameters
+function getUrlParameter(name) {
+  const url = new URL(window.location);
+  return url.searchParams.get(name);
+}
+
+// Check for error message
+const errorMsg = getUrlParameter('error');
+if (errorMsg && errorMsg.trim() !== '') {
+  const errorNotif = document.getElementById('errorNotification');
+  const errorText = document.getElementById('errorText');
+  errorText.textContent = errorMsg;
+  errorNotif.style.display = 'block';
+  
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    errorNotif.style.opacity = '0';
+    errorNotif.style.transition = 'opacity 0.3s';
+  }, 5000);
+}
+
+// Check for success message
+const successMsg = getUrlParameter('success');
+if (successMsg && successMsg.trim() !== '') {
+  const successNotif = document.getElementById('successNotification');
+  const successText = document.getElementById('successText');
+  successText.textContent = successMsg;
+  successNotif.style.display = 'block';
+  
+  // Auto-hide after 5 seconds
+  setTimeout(() => {
+    successNotif.style.opacity = '0';
+    successNotif.style.transition = 'opacity 0.3s';
+  }, 5000);
+}
+</script>
+</body>
+</html>
